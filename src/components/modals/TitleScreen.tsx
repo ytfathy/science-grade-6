@@ -223,7 +223,7 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
                       <span className="text-emerald-300">Active Curriculum</span>
                     ) : currentQuarterMeta.labAvailable ? (
                       <span className="text-cyan-200">
-                        Unit 4 Video Lab, Glossary &amp; Lesson 1 Test Active
+                        Unit 4 Video Lab, Glossary &amp; Lessons 1–4 Tests Active
                       </span>
                     ) : (
                       <span className="text-amber-300 inline-flex items-center gap-1">
@@ -305,7 +305,7 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
                     {currentQuarterMeta.available
                       ? 'Scientific Terms by Lesson'
                       : currentQuarterMeta.glossaryAvailable
-                      ? '17 Unit 4 Terms · Lessons 1–3'
+                      ? '20 Unit 4 Terms · Lessons 1–3'
                       : 'Vocabulary · Coming Soon'}
                   </div>
                 </div>
@@ -327,7 +327,7 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
                     {currentQuarterMeta.available
                       ? '67 Questions · No Timer'
                       : currentQuarterMeta.testAvailable
-                      ? '24 Lesson 1 Questions · No Timer'
+                      ? '229 Questions · Lessons 1–4 · No Timer'
                       : 'Lesson Quiz · Coming Soon'}
                   </div>
                 </div>
@@ -350,6 +350,7 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
                 {currentQuarterMeta.lessons.map((lesson) => {
                   const lessonKey = `lesson${lesson.id}`;
                   const isLessonLabActive = currentQuarterMeta.available || lesson.available;
+                  const isQ2Review = currentQuarterMeta.id === 2 && lesson.id === 4;
                   return (
                     <div
                       key={lesson.id}
@@ -379,7 +380,8 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
                         <button
                           onClick={() => {
                             sound.playClick();
-                            onLaunchLab(currentQuarterMeta.id, lesson.id);
+                            // Quarter 2 Lesson 4 is the Unit 4 Review: it opens the whole-unit video from the start.
+                            onLaunchLab(currentQuarterMeta.id, isQ2Review ? 1 : lesson.id);
                           }}
                           className="min-h-[44px] px-3 py-2 rounded-xl bg-cyan-600/20 hover:bg-cyan-600 text-cyan-100 hover:text-white border border-cyan-500/40 text-sm font-bold flex items-center justify-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap"
                         >
@@ -390,7 +392,7 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
                         <button
                           onClick={() => {
                             sound.playClick();
-                            onOpenGlossary(currentQuarterMeta.id, lesson.id);
+                            onOpenGlossary(currentQuarterMeta.id, isQ2Review ? 'all' : lesson.id);
                           }}
                           className="min-h-[44px] px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-600 text-sm font-bold flex items-center justify-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap"
                         >

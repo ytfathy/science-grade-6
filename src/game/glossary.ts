@@ -449,6 +449,36 @@ export const QUARTER2_GLOSSARY_TERMS: GlossaryTerm[] = [
     example: 'Total mass of reactants = total mass of products; atom counts must balance.',
     relatedTerms: ['q2_reactants', 'q2_products', 'q2_coefficient'],
   },
+  {
+    id: 'q2_chemical_equation',
+    term: 'Chemical Equation',
+    definition: 'Uses chemical formulas and an arrow to show the reactants changing into the products of a reaction.',
+    chapterId: 2,
+    category: 'equation',
+    textbookRef: 'Unit 4 · Lesson 2 (HMH pp. 20–39)',
+    example: 'S + Fe → FeS; 2H₂ + O₂ → 2H₂O (reactants on the left, products on the right).',
+    relatedTerms: ['q2_reactants', 'q2_products', 'q2_chemical_formula'],
+  },
+  {
+    id: 'q2_closed_system',
+    term: 'Closed System',
+    definition: 'A system where no matter can enter or leave, so its total mass stays the same during a reaction.',
+    chapterId: 2,
+    category: 'equation',
+    textbookRef: 'Unit 4 · Lesson 2 (HMH pp. 20–39)',
+    example: 'A flask sealed with a stopper keeps gases in: 94.28 g of reactants → 94.28 g of products.',
+    relatedTerms: ['q2_conservation_of_matter', 'q2_products'],
+  },
+  {
+    id: 'q2_solution',
+    term: 'Solution',
+    definition: 'A mixture in which one substance is dissolved evenly in another; the total mass is the sum of the parts.',
+    chapterId: 2,
+    category: 'equation',
+    textbookRef: 'Unit 4 · Lesson 2 (HMH pp. 20–39)',
+    example: '20 g of sugar dissolved in 100 g of water makes 120 g of sugar water.',
+    relatedTerms: ['q2_conservation_of_matter', 'q2_physical_change'],
+  },
 
   // Quarter 2 · Unit 4 · Lesson 3: Thermal Energy and Chemical Processes (HMH pp. 40–59)
   {

@@ -44,9 +44,9 @@ test('filterGlossary filters correctly by category', () => {
   assert.ok(structureResults.some((t) => t.term === 'Crystal Lattice'));
 });
 
-test('Quarter 2 glossary includes all 17 study guide terms across Lessons 1-3', () => {
+test('Quarter 2 glossary includes all 20 terms across Lessons 1-3', () => {
   const q2Terms = getGlossaryTermsForQuarter(2);
-  assert.equal(q2Terms.length, 17);
+  assert.equal(q2Terms.length, 20);
   assert.equal(q2Terms, QUARTER2_GLOSSARY_TERMS);
 
   const l1 = filterGlossary(q2Terms, '', 1);
@@ -58,6 +58,7 @@ test('Quarter 2 glossary includes all 17 study guide terms across Lessons 1-3', 
   assert.ok(l1.some((t) => t.term === 'Precipitate'));
   assert.ok(l2.some((t) => t.term === 'Reactants'));
   assert.ok(l2.some((t) => t.term === 'Law of Conservation of Matter'));
+  for (const term of ['Chemical Equation', 'Closed System', 'Solution']) assert.ok(l2.some((t) => t.term === term), term);
   assert.ok(l3.some((t) => t.term === 'Exothermic Process'));
   assert.ok(l3.some((t) => t.term === 'Reaction Rate Variables'));
   assert.equal(l4.length, 0);

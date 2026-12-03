@@ -4,6 +4,7 @@
  */
 
 import { QuarterId } from '../game/types.ts';
+import { Q2_BOOK_QUESTIONS } from './q2BookQuestions.ts';
 
 export interface NowTestQuestion {
   id: string;
@@ -1920,7 +1921,7 @@ export const QUARTER2_NOW_TEST_QUESTIONS: NowTestQuestion[] = [
       'Solubility varies from substance to substance; while salt and sugar dissolve in water, substances such as sand, oil, and plastic do not.',
     isMultiSelect: false,
   },
-  ...([
+  ...buildQ2Questions(1, 'Chemical Reactions', 14, [
     {
       questionText: 'The substances before the chemical reaction is called.......',
       options: ['products', 'reactants'],
@@ -2057,24 +2058,93 @@ export const QUARTER2_NOW_TEST_QUESTIONS: NowTestQuestion[] = [
       explanation:
         'Pieces broke off and the metal was dented and bent (physical changes), the color changed to reddish-brown, and a new substance, rust, formed (chemical change). The metal did not change state: it is still a solid.',
     },
-  ] as const).map(
-    (q, i): NowTestQuestion => ({
-      id: `q2_lesson1_q${14 + i}`,
-      lessonKey: 'lesson1',
-      lessonTitle: 'Unit 4 · Lesson 1: Chemical Reactions',
-      lessonBadge: 'Quarter 2 · Lesson 1 · Chemical Reactions',
-      qNum: 14 + i,
-      questionText: q.questionText,
-      ...('imageSrc' in q ? { imageSrc: q.imageSrc, imageAlt: q.imageAlt } : {}),
-      options: [...q.options],
-      optionLetters: q.options.map((_, j) => String.fromCharCode(65 + j)),
-      correctIndices: [...q.correctIndices],
-      answerRaw: q.correctIndices.map((j) => `${String.fromCharCode(65 + j)}. ${q.options[j]}`).join(', '),
-      explanation: q.explanation,
-      isMultiSelect: q.correctIndices.length > 1,
-    })
-  ),
+  ]),
+  // Lesson 1 questions from the HMH student book (reference/D4U4+St.pdf)
+  ...buildQ2Questions(1, 'Chemical Reactions', 25, Q2_BOOK_QUESTIONS[1]),
+
+  // Quarter 2 · Unit 4 · Lesson 2: Chemical Equations (W4 HW D4U4L2 Chemical Equation)
+  ...buildQ2Questions(2, 'Chemical Equations & Conservation of Mass', 1, [
+    {
+      questionText: 'The Law of Conservation of Matter states that........',
+      options: [
+        'reactants mass is greater than product mass',
+        'reactants mass is equal to products mass',
+        'product mass is greater than reactant mass',
+      ],
+      correctIndices: [1],
+      explanation:
+        'Matter is not created or destroyed in a chemical reaction. Atoms are only rearranged, so the total mass of the reactants equals the total mass of the products.',
+    },
+    {
+      questionText: 'In the following reaction Water [H2O] is ..........',
+      imageSrc: '/assets/aistudio/q2_l2_water_formation.jpg',
+      imageAlt: 'Model of hydrogen molecules plus an oxygen molecule forming water molecules: 2H + O₂ → H₂O',
+      options: ['a reactant', 'a product'],
+      correctIndices: [1],
+      explanation:
+        'Water is on the right side of the arrow. It is the new substance formed by the reaction, so it is a product. Hydrogen and oxygen on the left are the reactants.',
+    },
+    {
+      questionText: 'In the following chemical reaction, how many grams will you get in the product side?',
+      imageSrc: '/assets/aistudio/q2_l2_closed_system_flasks.jpg',
+      imageAlt: 'Two stoppered flasks on scales: reactants weigh 94.28 g, products scale shows ??',
+      options: ['90 g', '94.28 g', '50.24 g', '100 g'],
+      correctIndices: [1],
+      explanation:
+        'The flask is closed with a stopper, so no gas can escape. By the Law of Conservation of Matter, the products have the same mass as the reactants: 94.28 g.',
+    },
+    {
+      questionText: 'How many grams of S is needed for the reactants to make the reaction?',
+      imageSrc: '/assets/aistudio/q2_l2_iron_sulfur.jpg',
+      imageAlt: 'Sulfur and iron are added and heated to make iron sulfide: ?? g S + 56 g Fe → 88 g FeS',
+      options: ['32 g', '56 g', '88 g', '144 g'],
+      correctIndices: [0],
+      explanation:
+        'Mass of reactants = mass of products. S + 56 g = 88 g, so S = 88 g − 56 g = 32 g.',
+    },
+    {
+      questionText:
+        'If 20g of sugar is stirred into a beaker containing 100g of water. What would the mass of the dissolved solution be after the sugar is dissolved fully?',
+      options: ['20', '100', '120', '80'],
+      correctIndices: [2],
+      explanation:
+        'Dissolving does not destroy any matter. The sugar is still there, mixed in the water, so the solution has a mass of 20 g + 100 g = 120 g.',
+    },
+  ]),
+  ...buildQ2Questions(2, 'Chemical Equations & Conservation of Mass', 6, Q2_BOOK_QUESTIONS[2]),
+
+  // Quarter 2 · Unit 4 · Lesson 3 and the Unit 4 Review (Lesson 4 slot), from the HMH student book
+  ...buildQ2Questions(3, 'Thermal Energy & Chemical Processes', 1, Q2_BOOK_QUESTIONS[3]),
+  ...buildQ2Questions(4, 'Unit 4 Review', 1, Q2_BOOK_QUESTIONS[4]),
 ];
+
+export interface Q2QuestionInput {
+  questionText: string;
+  imageSrc?: string;
+  imageAlt?: string;
+  options: string[];
+  correctIndices: number[];
+  explanation: string;
+}
+
+/** Builds Quarter 2 questions with letters, answer text and multi-select flag derived from the options. */
+function buildQ2Questions(lesson: 1 | 2 | 3 | 4, title: string, firstNum: number, list: Q2QuestionInput[]): NowTestQuestion[] {
+  return list.map((q, i) => ({
+    id: `q2_lesson${lesson}_q${firstNum + i}`,
+    lessonKey: `lesson${lesson}`,
+    lessonTitle: `Unit 4 · Lesson ${lesson}: ${title}`,
+    lessonBadge: `Quarter 2 · Lesson ${lesson} · ${title}`,
+    qNum: firstNum + i,
+    questionText: q.questionText,
+    ...(q.imageSrc ? { imageSrc: q.imageSrc, imageAlt: q.imageAlt } : {}),
+    options: q.options,
+    optionLetters: q.options.map((_, j) => String.fromCharCode(65 + j)),
+    correctIndices: q.correctIndices,
+    answerRaw: q.correctIndices.map((j) => `${String.fromCharCode(65 + j)}. ${q.options[j]}`).join(', '),
+    explanation: q.explanation,
+    isMultiSelect: q.correctIndices.length > 1,
+  }));
+}
 
 export const QUARTER2_LESSON_FILTERS: readonly LessonFilterOption[] = [
   { key: 'all', title: 'All Questions', count: QUARTER2_NOW_TEST_QUESTIONS.length },
@@ -2095,7 +2165,7 @@ export const QUARTER2_LESSON_FILTERS: readonly LessonFilterOption[] = [
   },
   {
     key: 'lesson4',
-    title: 'Lesson 4: Coming Soon',
+    title: 'Lesson 4: Unit 4 Review',
     count: QUARTER2_NOW_TEST_QUESTIONS.filter((q) => q.lessonKey === 'lesson4').length,
   },
 ];
