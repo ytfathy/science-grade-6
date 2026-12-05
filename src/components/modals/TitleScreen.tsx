@@ -7,6 +7,7 @@ import React, { useState } from 'react';
 import { Unit4LessonId } from '../../game/unit4.ts';
 import { LessonSummaryModal } from './LessonSummaryModal.tsx';
 import { ModelVideoModal } from './ModelVideoModal.tsx';
+import { ExamBuilderModal } from './ExamBuilderModal.tsx';
 import { ChapterId, QuarterId } from '../../game/types.ts';
 import { QUARTERS_META } from '../../game/questions.ts';
 import { sound } from '../../game/audio.ts';
@@ -17,6 +18,7 @@ import {
   LogOut,
   NotebookPen,
   Box,
+  ClipboardList,
   BookOpen,
   Lock,
   ArrowLeft,
@@ -47,6 +49,7 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
 }) => {
   const [summaryLessonId, setSummaryLessonId] = useState<Unit4LessonId | null>(null);
   const [modelLessonId, setModelLessonId] = useState<Unit4LessonId | null>(null);
+  const [examQuarter, setExamQuarter] = useState<QuarterId | null>(null);
   const currentQuarterMeta = selectedQuarterHub
     ? QUARTERS_META.find((q) => q.id === selectedQuarterHub) ?? QUARTERS_META[0]
     : null;
@@ -264,8 +267,8 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
               </div>
             </section>
 
-            {/* Section 2: 3 Primary Quarter Feature Buttons */}
-            <section className="grid grid-cols-1 md:grid-cols-3 gap-4 w-full" aria-label="Quarter Primary Tools">
+            {/* Section 2: Primary Quarter Feature Buttons */}
+            <section className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4 w-full" aria-label="Quarter Primary Tools">
               <button
                 data-start={currentQuarterMeta.available ? 'true' : undefined}
                 onClick={() => {
@@ -329,6 +332,27 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
                       : currentQuarterMeta.testAvailable
                       ? '229 Questions · Lessons 1–4 · No Timer'
                       : 'Lesson Quiz · Coming Soon'}
+                  </div>
+                </div>
+              </button>
+
+              <button
+                onClick={() => {
+                  sound.playClick();
+                  setExamQuarter(currentQuarterMeta.id);
+                }}
+                disabled={!currentQuarterMeta.available && !currentQuarterMeta.testAvailable}
+                className="p-5 rounded-2xl bg-gradient-to-r from-amber-500 via-orange-500 to-rose-500 hover:from-amber-400 hover:to-rose-400 text-white shadow-lg flex items-center gap-4 transition-transform active:scale-[0.99] cursor-pointer text-left min-h-[88px] disabled:opacity-50 disabled:cursor-not-allowed"
+              >
+                <div className="w-12 h-12 rounded-xl bg-white/15 flex items-center justify-center shrink-0">
+                  <ClipboardList className="w-6 h-6" />
+                </div>
+                <div className="min-w-0">
+                  <div className="text-lg font-extrabold leading-tight">Exam Builder</div>
+                  <div className="text-sm text-amber-50/95 mt-1 leading-snug">
+                    {currentQuarterMeta.available || currentQuarterMeta.testAvailable
+                      ? 'Choose lessons · Saved reports · Retry mistakes'
+                      : 'Exams · Coming Soon'}
                   </div>
                 </div>
               </button>
@@ -449,6 +473,7 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
         <LessonSummaryModal lessonId={summaryLessonId} onClose={() => setSummaryLessonId(null)} />
       )}
       {modelLessonId && <ModelVideoModal lessonId={modelLessonId} onClose={() => setModelLessonId(null)} />}
+      {examQuarter && <ExamBuilderModal quarterId={examQuarter} onClose={() => setExamQuarter(null)} />}
 
       {/* Quiet Footer */}
       <footer className="text-center text-sm text-slate-300 font-medium pt-4 shrink-0">
