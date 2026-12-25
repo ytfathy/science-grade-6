@@ -55,6 +55,7 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
     : null;
 
   return (
+    <>
     <div
       dir="auto"
       className="fixed inset-0 z-40 bg-slate-950/90 backdrop-blur-sm flex flex-col justify-between p-4 sm:p-6 md:p-8 select-none overflow-y-auto overflow-x-hidden"
@@ -330,7 +331,7 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
                     {currentQuarterMeta.available
                       ? '67 Questions · No Timer'
                       : currentQuarterMeta.testAvailable
-                      ? '229 Questions · Lessons 1–4 · No Timer'
+                      ? '269 Questions · Lessons 1–4 · No Timer'
                       : 'Lesson Quiz · Coming Soon'}
                   </div>
                 </div>
@@ -469,16 +470,18 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
         )
       )}
 
-      {summaryLessonId && (
-        <LessonSummaryModal lessonId={summaryLessonId} onClose={() => setSummaryLessonId(null)} />
-      )}
-      {modelLessonId && <ModelVideoModal lessonId={modelLessonId} onClose={() => setModelLessonId(null)} />}
-      {examQuarter && <ExamBuilderModal quarterId={examQuarter} onClose={() => setExamQuarter(null)} />}
-
       {/* Quiet Footer */}
       <footer className="text-center text-sm text-slate-300 font-medium pt-4 shrink-0">
         Into Science Grade 6 · Interactive 3D Science Curriculum
       </footer>
     </div>
+
+    {/* Outside the page div: its backdrop-blur would make these fixed overlays scroll with it. */}
+    {summaryLessonId && (
+      <LessonSummaryModal lessonId={summaryLessonId} onClose={() => setSummaryLessonId(null)} />
+    )}
+    {modelLessonId && <ModelVideoModal lessonId={modelLessonId} onClose={() => setModelLessonId(null)} />}
+    {examQuarter && <ExamBuilderModal quarterId={examQuarter} onClose={() => setExamQuarter(null)} />}
+    </>
   );
 };

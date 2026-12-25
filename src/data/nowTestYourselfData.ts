@@ -2061,6 +2061,82 @@ export const QUARTER2_NOW_TEST_QUESTIONS: NowTestQuestion[] = [
   ]),
   // Lesson 1 questions from the HMH student book (reference/D4U4+St.pdf)
   ...buildQ2Questions(1, 'Chemical Reactions', 25, Q2_BOOK_QUESTIONS[1]),
+  // Added after the book set so existing question ids (used by saved exams) stay the same.
+  ...buildQ2Questions(1, 'Chemical Reactions', 75, [
+    {
+      questionText: 'Cutting wood changes its ......... only.',
+      options: ['size', 'identity', 'color'],
+      correctIndices: [0],
+      explanation: 'Cutting is a physical change. The pieces are smaller, but they are still wood.',
+    },
+    {
+      questionText: 'If two substances have the same color, they have the same physical and chemical properties.',
+      imageSrc: '/assets/aistudio/q2_l1_pyrite_gold.jpg',
+      imageAlt: 'Two gold-colored minerals: a cluster of cube-shaped crystals and a smooth, shiny lump',
+      options: ['True', 'False'],
+      correctIndices: [1],
+      explanation:
+        'Color is only one property. Pyrite (“fool’s gold”) and real gold look alike, but they have different densities and react differently, so they are different substances.',
+    },
+    {
+      questionText:
+        'In a chemical equation, the reactants are on the left side of the arrow. Are the reactants the beginning substances or the ending substances?',
+      options: ['ending', 'beginning'],
+      correctIndices: [1],
+      explanation: 'Reactants are the substances you begin with. The ending substances, on the right side of the arrow, are the products.',
+    },
+    {
+      questionText: 'A process in which atoms rearrange to form new substances.',
+      options: ['boiling point', 'extended structure', 'physical change', 'chemical reaction'],
+      correctIndices: [3],
+      explanation: 'In a chemical reaction, atoms rearrange to form new substances. A physical change does not form a new substance.',
+    },
+    {
+      questionText: 'Choose all the possible answers:\nIn a chemical reaction, ..........',
+      options: [
+        'products and reactants have the same properties',
+        'reactants are not needed',
+        'products and reactants have the same number of atoms',
+        'no new substance is formed',
+        'a new substance is formed',
+      ],
+      correctIndices: [2, 4],
+      explanation:
+        'Atoms are only rearranged, so the number of atoms stays the same, and a new substance is formed. The new substance has different properties from the reactants.',
+    },
+    {
+      questionText: 'During a reaction, atoms are ..........',
+      options: ['created', 'destroyed', 'neither created or destroyed - just rearranged'],
+      correctIndices: [2],
+      explanation: 'Matter is conserved in a chemical reaction. The same atoms are rearranged into new substances.',
+    },
+    {
+      questionText: 'In the shown chemical reaction, C and D represents.......',
+      imageSrc: '/assets/aistudio/q2_l1_reaction_abcd.jpg',
+      imageAlt: 'Particle models: A + B → C and D',
+      options: ['reactants', 'product'],
+      correctIndices: [1],
+      explanation: 'C and D are on the right side of the arrow, so they are the products. A and B are the reactants.',
+    },
+    {
+      questionText: 'Formation of new gas, changing the color, and changing odor are all signs of chemical change.',
+      options: ['True', 'False'],
+      correctIndices: [0],
+      explanation: 'A new gas, a color change and an odor change are all signs that a new substance may have formed.',
+    },
+    {
+      questionText: 'Melting candle wax is a .......... change.',
+      options: ['physical', 'chemical'],
+      correctIndices: [0],
+      explanation: 'Melting only changes the state from solid to liquid. The substance is still wax.',
+    },
+    {
+      questionText: 'Burning magnesium is an example of a .......... change.',
+      options: ['chemical', 'biological', 'physical'],
+      correctIndices: [0],
+      explanation: 'Burning magnesium reacts with oxygen and forms a new substance, magnesium oxide, so it is a chemical change.',
+    },
+  ]),
 
   // Quarter 2 · Unit 4 · Lesson 2: Chemical Equations (W4 HW D4U4L2 Chemical Equation)
   ...buildQ2Questions(2, 'Chemical Equations & Conservation of Mass', 1, [
@@ -2112,9 +2188,241 @@ export const QUARTER2_NOW_TEST_QUESTIONS: NowTestQuestion[] = [
     },
   ]),
   ...buildQ2Questions(2, 'Chemical Equations & Conservation of Mass', 6, Q2_BOOK_QUESTIONS[2]),
+  // Added after the book set so existing question ids (used by saved exams) stay the same.
+  ...buildQ2Questions(2, 'Chemical Equations & Conservation of Mass', 56, [
+    {
+      questionText: 'How many Hydrogen atoms are there in the following formula?',
+      imageSrc: '/assets/aistudio/q2_l2_glucose.jpg',
+      imageAlt: 'Glucose ring structure with its formula C₆H₁₂O₆',
+      options: ['6', '12', '14', 'unknown'],
+      correctIndices: [1],
+      explanation: 'In C₆H₁₂O₆ the subscript after H is 12, so one glucose molecule has 12 hydrogen atoms.',
+    },
+    {
+      questionText: 'Which substance is from the reactant side in this reaction?\n2C₂H₆ + 7O₂ → 4CO₂ + 6H₂O',
+      options: ['carbon dioxide', 'water', 'oxygen', 'sodium [Na]'],
+      correctIndices: [2],
+      explanation:
+        'Reactants are on the left side of the arrow: C₂H₆ and oxygen (O₂). Carbon dioxide and water are products, and sodium is not in the equation.',
+    },
+    {
+      questionText: 'Which of the following is considered from the reactants in this equation?\n4Fe + 3O₂ → 2Fe₂O₃',
+      options: ['Fe₂O₃', 'O₂', 'CO₂', 'H₂O'],
+      correctIndices: [1],
+      explanation: 'The reactants are on the left side of the arrow: Fe and O₂. Fe₂O₃ is the product.',
+    },
+    {
+      questionText: 'In the following chemical equation there are 2 oxygen atoms in the reactant.\n2C + O₂ → 2CO',
+      options: ['True', 'False'],
+      correctIndices: [0],
+      explanation: 'On the reactant side, the subscript 2 in O₂ means there are 2 oxygen atoms.',
+    },
+    {
+      questionText:
+        'This model shows the molecule glycerol. What is the chemical formula for this substance?\nGreen = Carbon [C], Blue = Hydrogen [H], Red = Oxygen [O]',
+      imageSrc: '/assets/aistudio/q2_l2_glycerol_model.jpg',
+      imageAlt: 'Ball-and-stick model of glycerol with green, blue and red balls',
+      options: ['CH₂OH₃', 'C₃(OH)₃', 'C₃H₈O₃', '(CH₂)₃O₃'],
+      correctIndices: [2],
+      explanation: 'Count the balls: 3 green (C), 8 blue (H) and 3 red (O), so the formula is C₃H₈O₃.',
+    },
+    {
+      questionText: 'What is shown by this balanced chemical equation?\nH₂ + Cl₂ → 2HCl',
+      options: [
+        'The atoms in the original substances regroup and form the products',
+        'The product is a new substance made up of different atoms than the reactants.',
+        'The total number of atoms changes in the reaction.',
+        'The product has more atoms than the reactants',
+        'Matter is Not conserved.',
+      ],
+      correctIndices: [0],
+      explanation:
+        'Both sides have 2 hydrogen atoms and 2 chlorine atoms. The same atoms regroup to form a new substance, so matter is conserved.',
+    },
+    {
+      questionText:
+        'In the chemical equation, every element must have ........ number of atoms in the reactants and the products for the equation to be balanced.',
+      options: ['different', 'same'],
+      correctIndices: [1],
+      explanation: 'An equation is balanced when each element has the same number of atoms on both sides, because matter is conserved.',
+    },
+    {
+      questionText: 'How many oxygen atoms are there in the following?',
+      imageSrc: '/assets/aistudio/q2_l2_sodium_bicarbonate.jpg',
+      imageAlt: 'Model of sodium bicarbonate, NaHCO₃',
+      options: ['3', '5', '4', '1'],
+      correctIndices: [0],
+      explanation: 'In NaHCO₃ the subscript after O is 3, so there are 3 oxygen atoms (the 3 green balls).',
+    },
+    {
+      questionText: 'How many chlorine [Cl] atoms in the following',
+      imageSrc: '/assets/aistudio/q2_l2_sodium_chloride.jpg',
+      imageAlt: 'NaCl, Sodium Chloride',
+      options: ['2', '3', '1', 'unknown'],
+      correctIndices: [2],
+      explanation: 'Cl has no subscript in NaCl, which means there is 1 chlorine atom.',
+    },
+    {
+      questionText: 'How many oxygen atoms are there in the following?',
+      imageSrc: '/assets/aistudio/q2_l2_two_co2.jpg',
+      imageAlt: '2CO₂ with the coefficient 2 and the subscript 2 labelled',
+      options: ['4', '5', '2', '8'],
+      correctIndices: [0],
+      explanation: 'Multiply the coefficient by the subscript: 2 molecules × 2 oxygen atoms = 4 oxygen atoms.',
+    },
+  ]),
+  ...buildQ2Questions(2, 'Chemical Equations & Conservation of Mass', 66, [
+    {
+      questionText: 'The substances listed on the right side of a chemical equation are the...........',
+      imageSrc: '/assets/aistudio/q2_l2_water_formation.jpg',
+      imageAlt: 'Model of hydrogen molecules plus an oxygen molecule forming water molecules: 2H + O₂ → H₂O',
+      options: ['subscripts', 'products', 'precipitants', 'reactants'],
+      correctIndices: [1],
+      explanation: 'The arrow points to what is formed. Substances on the right side are the products, and substances on the left side are the reactants.',
+    },
+    {
+      questionText: 'How many atoms of carbon (C) are in C₆H₁₂O₆?',
+      options: ['6', '12', '2', '4'],
+      correctIndices: [0],
+      explanation: 'The subscript after C is 6, so there are 6 carbon atoms.',
+    },
+    {
+      questionText: 'How many Sodium (Na) are in 6NaCl?',
+      options: ['6', '1', '3', '2'],
+      correctIndices: [0],
+      explanation: 'The coefficient 6 means 6 units of NaCl. Each one has 1 sodium atom: 6 × 1 = 6.',
+    },
+    {
+      questionText: 'How many hydrogen atoms are represented in the formula 3C₄H₁₀?',
+      options: ['30', '13', '10', '4'],
+      correctIndices: [0],
+      explanation: 'Multiply the coefficient by the subscript: 3 × 10 = 30 hydrogen atoms.',
+    },
+    {
+      questionText: 'How many Aluminum (Al) are in Al₂O₃?',
+      options: ['1', '2', '6', '3'],
+      correctIndices: [1],
+      explanation: 'The subscript after Al is 2, so there are 2 aluminum atoms.',
+    },
+    {
+      questionText: 'What are the subscripts in the formula 3C₄H₁₀?',
+      options: ['3 and 10', '3 and 4', '4 and 10', '12 and 30'],
+      correctIndices: [2],
+      explanation: 'Subscripts are the small numbers written after the element symbols: 4 and 10. The big 3 in front is the coefficient.',
+    },
+    {
+      questionText: 'How many molecules of this molecule [N₂O₅] are represented in the formula 3N₂O₅?',
+      options: ['3', '10', '5', '6'],
+      correctIndices: [0],
+      explanation: 'The coefficient in front of the formula tells the number of molecules: 3.',
+    },
+    {
+      questionText: 'What does the number ₃ represent in 4NH₃?',
+      options: ['Coefficient', 'Subscript'],
+      correctIndices: [1],
+      explanation: 'The small 3 after H is a subscript: each molecule has 3 hydrogen atoms. The coefficient is the 4 in front.',
+    },
+    {
+      questionText: 'How many Nitrogen (N) atoms in 4NH₃?',
+      options: ['4', '3', '12', '16'],
+      correctIndices: [0],
+      explanation: 'N has no subscript, so each molecule has 1 nitrogen atom: 4 × 1 = 4.',
+    },
+  ]),
 
   // Quarter 2 · Unit 4 · Lesson 3 and the Unit 4 Review (Lesson 4 slot), from the HMH student book
   ...buildQ2Questions(3, 'Thermal Energy & Chemical Processes', 1, Q2_BOOK_QUESTIONS[3]),
+  // Added after the book set so existing question ids (used by saved exams) stay the same.
+  ...buildQ2Questions(3, 'Thermal Energy & Chemical Processes', 51, [
+    {
+      questionText: 'You are going camping in the mountains where it is very cold. Which is the most important criterion for choosing a sleeping bag for your trip?',
+      options: [
+        'The sleeping bag increases the transfer of thermal energy from your body to the air.',
+        'The sleeping bag transfers thermal energy from the air to your body.',
+        'The sleeping bag slows the transfer of thermal energy from your body to the air.',
+      ],
+      correctIndices: [2],
+      explanation: 'Thermal energy moves from your warm body to the cold air. A good sleeping bag is an insulator: it slows this transfer, so you stay warm.',
+    },
+    {
+      questionText: 'Thermal energy is the .......... energy of moving particles.',
+      options: ['chemical', 'total kinetic', 'light', 'total potential'],
+      correctIndices: [1],
+      explanation: 'Kinetic energy is the energy of motion. Thermal energy is the total kinetic energy of all the moving particles in a substance.',
+    },
+    {
+      questionText: 'Burning wood is a chemical change. Burning wood .......... thermal energy.',
+      options: ['absorbs', 'releases'],
+      correctIndices: [1],
+      explanation: 'Burning wood gives off heat to its surroundings, so it releases thermal energy. It is an exothermic reaction.',
+    },
+    {
+      questionText: 'Chemical energy can transfer into thermal energy.',
+      options: ['True', 'False'],
+      correctIndices: [0],
+      explanation: 'When a fuel such as wood burns, the chemical energy stored in it changes into thermal energy and light.',
+    },
+    {
+      questionText: 'While holding a cup of hot chocolate in a cold day, your hand became warm because thermal energy transfers from ..........',
+      options: ['your hand to the cup', 'the cup to your hand', 'the air to your hand'],
+      correctIndices: [1],
+      explanation: 'Thermal energy moves from the warmer object to the cooler one, so it moves from the hot cup to your hand.',
+    },
+    {
+      questionText: 'During a chemical reaction, ........... energy is transferred to thermal energy.',
+      imageSrc: '/assets/aistudio/q2_l3_burning_wood.jpg',
+      imageAlt: 'Burning wood in a fire',
+      options: ['electrical', 'chemical', 'sound', 'light'],
+      correctIndices: [1],
+      explanation: 'The burning wood in the picture stores chemical energy. The reaction changes it into thermal energy and light.',
+    },
+    {
+      questionText: 'Thermal energy can transfer as heat within the same liquid by ..........',
+      options: ['conduction', 'radiation', 'convection'],
+      correctIndices: [2],
+      explanation: 'In convection, the warmer part of the liquid rises and the cooler part sinks. This movement carries thermal energy through the liquid.',
+    },
+    {
+      questionText: 'Analyze the following picture. What is the direction of thermal energy flow?',
+      imageSrc: '/assets/aistudio/q2_l3_hot_cold_blocks.jpg',
+      imageAlt: 'Hot block 1 and cold block 2 joined by a bar, with a thermometer above each part',
+      options: [
+        'From object (1) to object (2)',
+        'From object (2) to object (1)',
+        'Within object (2)',
+        'Within object (1)',
+      ],
+      correctIndices: [0],
+      explanation: 'Thermal energy flows from the hotter object to the colder one, so it flows from object 1 (hot) to object 2 (cold).',
+    },
+    {
+      questionText: 'The transfer of thermal energy through a substance by direct contact is called..........',
+      options: ['Radiation', 'Convection', 'Conduction', 'Connection'],
+      correctIndices: [2],
+      explanation: 'In conduction, particles that touch each other pass thermal energy from the hotter part to the cooler part.',
+    },
+    {
+      questionText: 'Thermal energy is transferred from the sun to Earth by ..........',
+      imageSrc: '/assets/aistudio/q2_l3_sun_earth.jpg',
+      imageAlt: 'The sun with wavy arrows pointing toward Earth',
+      options: ['Conduction', 'Radiation'],
+      correctIndices: [1],
+      explanation: 'Space is almost empty, so there are no touching particles to conduct energy. Radiation travels as waves and does not need matter.',
+    },
+    {
+      questionText: 'Thermal energy is transferred through handle of the cooking pot by ....(1).... and it is transferred through the boiling water by ....(2)....',
+      imageSrc: '/assets/aistudio/q2_l3_boiling_pot.jpg',
+      imageAlt: 'A metal pot of boiling water on a hot stove',
+      options: [
+        '(1) Conduction, (2) Convection',
+        '(1) Convection, (2) Conduction',
+        '(1) Radiation, (2) Convection',
+        '(1) Conduction, (2) Radiation',
+      ],
+      correctIndices: [0],
+      explanation: 'The handle is a solid, so its touching particles pass the energy along by conduction. In the boiling water, hot water rises and cooler water sinks, which is convection.',
+    },
+  ]),
   ...buildQ2Questions(4, 'Unit 4 Review', 1, Q2_BOOK_QUESTIONS[4]),
 ];
 

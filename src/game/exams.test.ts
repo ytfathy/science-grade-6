@@ -20,7 +20,7 @@ test('pickQuestions only uses the chosen lessons, without repeats, capped at the
   assert.equal(new Set(ids).size, 20);
   const byId = new Map(bank.map((q) => [q.id, q]));
   assert.ok(ids.every((id) => ['lesson2', 'lesson3'].includes(byId.get(id)!.lessonKey)));
-  assert.equal(pickQuestions(bank, ['lesson3'], 999).length, 50);
+  assert.equal(pickQuestions(bank, ['lesson3'], 999).length, bank.filter((q) => q.lessonKey === 'lesson3').length);
 });
 
 test('multi-select answers must match exactly', () => {

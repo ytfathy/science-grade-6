@@ -15,11 +15,11 @@ import {
 } from '../data/nowTestYourselfData.ts';
 import { Q2_BOOK_QUESTIONS } from '../data/q2BookQuestions.ts';
 
-test('Quarter 2 Now Test Yourself: 74 / 55 / 50 / 50 questions in Lessons 1–4', () => {
+test('Quarter 2 Now Test Yourself: 84 / 74 / 61 / 50 questions in Lessons 1–4', () => {
   const q2Questions = getNowTestQuestions(2);
-  const expected = { lesson1: 74, lesson2: 55, lesson3: 50, lesson4: 50 } as const;
-  assert.equal(q2Questions.length, 229);
-  assert.equal(new Set(q2Questions.map((q) => q.id)).size, 229, 'question ids must be unique');
+  const expected = { lesson1: 84, lesson2: 74, lesson3: 61, lesson4: 50 } as const;
+  assert.equal(q2Questions.length, 269);
+  assert.equal(new Set(q2Questions.map((q) => q.id)).size, 269, 'question ids must be unique');
   for (const [key, count] of Object.entries(expected)) {
     const lesson = q2Questions.filter((q) => q.lessonKey === key);
     assert.equal(lesson.length, count, key);
@@ -29,7 +29,7 @@ test('Quarter 2 Now Test Yourself: 74 / 55 / 50 / 50 questions in Lessons 1–4'
 
   const filters = getNowTestLessonFilters(2);
   assert.equal(filters, QUARTER2_LESSON_FILTERS);
-  assert.equal(filters.find((f) => f.key === 'all')?.count, 229);
+  assert.equal(filters.find((f) => f.key === 'all')?.count, 269);
   for (const [key, count] of Object.entries(expected)) assert.equal(filters.find((f) => f.key === key)?.count, count, key);
   assert.equal(filters.find((f) => f.key === 'lesson4')?.title, 'Lesson 4: Unit 4 Review');
 });
